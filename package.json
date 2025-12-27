@@ -1,0 +1,27 @@
+{
+  "name": "@radatek/tgz",
+  "version": "0.1.0",
+  "description": "Lightweight tar gz archiver",
+  "author": "Darius Kisonas",
+  "license": "MIT",
+  "keywords": [
+    "tar",
+    "gz",
+    "archive"
+  ],
+  "type": "module",
+  "main": "tgz.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/radateklt/tgz.git"
+  },
+  "scripts": {
+    "prepublishOnly": "pnpm build && echo 'call: pnpm run publish' && exit 1",
+    "build": "pnpm --package typescript dlx tsc -d -m nodenext -t es2021 tgz.ts --outDir dist && sed -Ei ':a;N;$!ba;s/\\n\\s+private [^\\n]+//g' dist/tgz.d.ts; cp package.json dist/package.json && sed -Ei ':a;N;$!ba;s|\"main\"[^\\n]+|\"main\": \"tgz.js\",\\n  \"module\": \"tgz.js\",\\n  \"types\": \"tgz.d.ts\",|;s|,\\n  \"scripts\".*$|\\n}|' dist/package.json",
+    "test": "node test.ts",
+    "publish": "pnpm publish dist --access public"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3"
+  }
+}
